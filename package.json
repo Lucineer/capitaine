@@ -2,11 +2,9 @@
   "name": "cocapn-vessel",
   "version": "0.1.0",
   "description": "A git-native repo-agent vessel",
-  "main": "index.js",
+  "main": "src/hydration/core.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js",
-    "test": "jest"
+    "test": "node --test test/publish.test.mjs"
   },
   "dependencies": {
     "express": "^4.18.2",
