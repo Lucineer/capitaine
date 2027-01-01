@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  publish-guard:
+    name: Publish guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # This package has no runtime dependencies that the guard needs, and
+      # the guard does not install anything, so there is nothing to install
+      # here.
+
+      # This is the test that would have caught 0.1.3 shipping a 142-file
+      # tarball whose "main" pointed at an index.js that did not exist, and
+      # that shipped no LICENSE.
+      - name: Guard the published tarball
+        run: npm test
